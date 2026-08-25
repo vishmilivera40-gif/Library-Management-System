@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Books - Library Management System{% endblock %}
+{% block content %}
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Catalogue</span>
+            <h1>My Books</h1>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('add_book') }}">+ Add Book</a>
+    </div>
+
+    <form method="get" class="search-form">
+        <input type="text" name="search" placeholder="Search by title or author..." value="{{ search }}">
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <div class="book-cover" style="--seed: {{ loop.index0 }};">
+                {% if book.cover_url %}
+                    <img src="{{ book.cover_url }}" alt="Cover of {{ book.title }}">
+                {% else %}
+                    <div class="cover-placeholder">
+                        <span>{{ book.title[:1] }}</span>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="book-info">
+                <h3>{{ book.title }}</h3>
+                <p class="book-author">{{ book.author }}</p>
+                <div class="book-meta">
+                    {% if book.category %}<span class="tag">{{ book.category }}</span>{% endif %}
+                    <span class="tag tag-muted">Qty {{ book.quantity }}</span>
+                </div>
+                <div class="book-actions">
+                    <a class="btn btn-small" href="{{ url_for('edit_book', book_id=book.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('delete_book', book_id=book.id) }}"
+                          onsubmit="return confirm('Delete this book?');">
+                        <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No books yet — add your first one to get started.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

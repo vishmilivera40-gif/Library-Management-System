@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home - Library Management System{% endblock %}
+{% block content %}
+    <div class="hero">
+        <span class="eyebrow">Your shelf, organised</span>
+        <h1>Welcome back to the library</h1>
+        <p>Track every title and every member from one calm, quiet dashboard.</p>
+    </div>
+    <div class="card-grid">
+        <a class="dashboard-card" href="{{ url_for('list_books') }}">
+            <span class="dashboard-icon">📖</span>
+            <h2>Books</h2>
+            <p>Add, view, update, and delete books in the catalogue.</p>
+        </a>
+        <a class="dashboard-card" href="{{ url_for('list_members') }}">
+            <span class="dashboard-icon">◔</span>
+            <h2>Members</h2>
+            <p>Add, view, update, and delete registered library members.</p>
+        </a>
+    </div>
+{% endblock %}

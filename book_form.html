@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Book" if book else "Add Book" }} - Library Management System{% endblock %}
+{% block content %}
+    <h1>{{ "Edit Book" if book else "Add New Book" }}</h1>
+
+    <form method="post" class="form">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" value="{{ book.title if book else '' }}" required>
+
+        <label for="author">Author *</label>
+        <input type="text" id="author" name="author" value="{{ book.author if book else '' }}" required>
+
+        <label for="isbn">ISBN</label>
+        <input type="text" id="isbn" name="isbn" value="{{ book.isbn if book else '' }}">
+
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" value="{{ book.category if book else '' }}">
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="0" value="{{ book.quantity if book else 1 }}">
+
+        <label for="cover_url">Cover Image URL</label>
+        <input type="url" id="cover_url" name="cover_url" placeholder="https://..." value="{{ book.cover_url if book else '' }}">
+        <p class="field-hint">Optional — paste a link to a cover image. Leave blank to use a placeholder.</p>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{ "Save Changes" if book else "Add Book" }}</button>
+            <a class="btn" href="{{ url_for('list_books') }}">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

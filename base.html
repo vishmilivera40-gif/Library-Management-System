@@ -1,0 +1,44 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Library Management System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a href="{{ url_for('home') }}" class="brand">Lib<span>.</span></a>
+            <nav class="side-nav">
+                <a href="{{ url_for('home') }}" title="Home">⌂</a>
+                <a href="{{ url_for('list_books') }}" title="Books">📖</a>
+                <a href="{{ url_for('list_members') }}" title="Members">◔</a>
+            </nav>
+        </aside>
+
+        <div class="app-main">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <a href="{{ url_for('list_books') }}" class="top-link">Books</a>
+                    <a href="{{ url_for('list_members') }}" class="top-link">Members</a>
+                </div>
+            </header>
+
+            <main class="container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>
